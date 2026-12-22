@@ -102,7 +102,7 @@ export const SLICES = [
   { y: Y.t + H1 + H2, h: Y.hitsEnd - Y.t - H1 - H2, css: 'crk', tiles: [{ share: 1, name: 'b4-break-in', href: L.portfolio, alt: ALT.hit3 }] },
   { y: Y.hitsEnd, h: Y.holdEnd - Y.hitsEnd, tiles: [{ share: 1, name: 'c1-hold', href: L.portfolio, alt: ALT.hold }] },
   { y: Y.security, h: Y.productions - Y.security, tiles: [{ share: 1, name: 'c2-security', href: L.resume, alt: ALT.security }] },
-  { y: Y.productions, h: Y.diseens - Y.productions, css: 'hop', tiles: [{ share: 1, name: 'c3-productions', href: L.portfolio, alt: ALT.productions }] },
+  { y: Y.productions, h: Y.diseens - Y.productions, css: 'hop', tiles: [{ share: 1, name: 'c3-productions', href: L.productions, alt: ALT.productions }] },
   { y: Y.diseens, h: Y.study - Y.diseens, css: 'stp', tiles: [{ share: 1, name: 'c4-diseens', href: L.portfolio, alt: ALT.diseens }] },
   { y: Y.study, h: Y.credits - Y.study, tiles: [{ share: 0.625, name: 'c5-brain', href: L.brain, alt: ALT.brain }, { share: 0.375, name: 'c5-study', href: L.resume, alt: ALT.study }] },
   { y: Y.credits, h: Y.courses - Y.credits, tiles: [{ share: 1, name: 'd0-credits', href: L.portfolio, alt: ALT.wallLead }] },

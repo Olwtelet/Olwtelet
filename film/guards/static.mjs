@@ -300,6 +300,8 @@ function contentGuard({ film, root }) {
   for (const t of film.tiles) {
     if (!urls.has(t.href)) fails.push(`${t.name}: href not in L: ${t.href}`);
     for (const m of (t.alt || '').matchAll(/(?:https?:\/\/|www\.|mailto:)[^\s"]*/g)) if (!urls.has(m[0])) fails.push(`${t.name}: alt URL not in L: ${m[0]}`);
+    // an alt that says it leads to the studio's site must link there (the alt lives in content.mjs, the href in layout.mjs)
+    if (/studio's site\.$/.test(t.alt || '') && !t.href.startsWith(L.productions)) fails.push(`${t.name}: its alt says it links to the studio's site, its href is ${t.href}`);
   }
   for (const m of md.replace(/href="[^"]*"|\]\([^)]*\)/g, '').matchAll(/(?:https?:\/\/|www\.)[^\s"<)]*/g)) if (!urls.has(m[0])) fails.push(`README bare URL not in L: ${m[0]}`);
   // alts

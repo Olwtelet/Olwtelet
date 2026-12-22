@@ -11,6 +11,8 @@ export const L = {
   certificates: 'https://olwtelet.vercel.app/en/certificates/',
   filmes: 'https://filmeshdonlinegratis.vercel.app/',
   brain: 'https://github.com/Olwtelet/Obsidian-Second-Brain',
+  productions: 'https://olwteletproductions.vercel.app/',
+  veil: 'https://olwteletproductions.vercel.app/projetos/veil',
 };
 
 export const COPY = {
@@ -79,8 +81,8 @@ export const SIGNS = { warning: '警告', soon: '近日公開', studio: 'スタ�
 
 // The credits: one array entry is one course of the wall. Adding a project is adding a line here. A name with no site of its own says in `goes` where its alt leads.
 export const WALL = [
-  { name: 'Olwtelet Productions', slug: 'productions', cap: 'My studio for games, software and websites.', capPhone: 'Games, software, websites.', goes: 'Links to the portfolio.', href: L.portfolio },
-  { name: 'Veil', slug: 'veil', cap: 'A chess-like strategy game for the browser. In development.', capPhone: 'Strategy game. In development.', goes: 'Links to the portfolio.', href: L.portfolio },
+  { name: 'Olwtelet Productions', slug: 'productions', cap: 'My studio for games, software and websites.', capPhone: 'Games, software, websites.', href: L.productions },
+  { name: 'Veil', slug: 'veil', cap: 'A chess-like strategy game for the browser. In development.', capPhone: 'Strategy game. In development.', goes: 'Links to its page on the studio\'s site.', href: L.veil },
   { name: 'Diseens', slug: 'diseens', cap: 'Academic passport platform. In development.', capPhone: 'Academic passport.', goes: 'Links to the portfolio.', href: L.portfolio },
   { name: 'Filmes HD Online Grátis', slug: 'filmes', cap: 'Film curation. Screenings live on Discord, no films hosted.', capPhone: 'Film curation site.', href: L.filmes },
 ];
@@ -106,7 +108,7 @@ export const ALT = {
   hit3: 'Someone trying to break in: from the floor at the tower\'s foot in a hall flooded red, its two plates stand as a dark red wall on a glowing hot pink floor, pale shafts of light and a few small green lights behind it; its slit is cracked open from the floor up, filled with static, pouring pale light across a cracked floor and biting a letter on each line of the words, a dark wedge driven into its head. Links to the portfolio.',
   hold: 'With AI, I use only what I can test, observe and constrain. The rule printed on a lit roadside billboard with a green OK screen, raised on posts and seen from low on the road with the camera tilted, so the board plunges toward the lower right; the low sun beyond it catches only the yellow lip along its top and throws its shadow down the road. Behind it an elevated road crosses tower blocks with rows of windows, water tanks and cables, and the tower rises out of the bottom of the frame as one dark silhouette half covering a white sun, its edges rimmed in cream. Links to the portfolio.',
   security: 'Security. Freelance cybersecurity analyst at Ordfall: I analyze vulnerabilities and review code, dependencies and configurations. The tower seen close from its foot, a dark silhouette against a red city that steps lighter toward the street, its edges rimmed pink by a red warning beacon haloed in light in the sky above it and pale where they face its slit, red light shafts falling past it. One large lock-on mark holds the slit, which burns white and throws sparks, with static where it is torn open, and a large plate reading DENIED is stamped across the edge of the lock, on the attack. On the right, translucent red warning panels in thin red line, each with a warning triangle, name what the review checks: a large panel for vulnerabilities, flagged WARNING, and smaller ones layered below it for code, dependencies and configurations. A last panel at the lower left holds the role in cyan under a cyan bar that marks the review complete. Links to the resume.',
-  productions: 'Olwtelet Productions, my studio for games, software and websites. Veil, a chess-like strategy game that runs in the browser, is in development: the words COMING SOON as a game level on a yellow card, a teal halftone panel behind SOON, the tower hopping across the letters, a trail of blue to green afterimages behind its last jump, and the last letter lighting pink as it lands; a teal band cuts across the foot of the words, and a tag: Veil is coming. Links to the portfolio.',
+  productions: 'Olwtelet Productions, my studio for games, software and websites. Veil, a chess-like strategy game that runs in the browser, is in development: the words COMING SOON as a game level on a yellow card, a teal halftone panel behind SOON, the tower hopping across the letters, a trail of blue to green afterimages behind its last jump, and the last letter lighting pink as it lands; a teal band cuts across the foot of the words, and a tag: Veil is coming. Links to the studio\'s site.',
   diseens: 'Diseens, an academic passport platform from Olwtelet Productions. In development. On an indigo card, the name runs into a close-up of an open passport printed in blues and dot screens, with the tower as its photo, and a pink stamp slammed onto its visa page says COMING SOON in English and Japanese, tagged: first stamp. Links to the portfolio.',
   brain: 'Obsidian Second Brain. A public study vault: CS fundamentals, code snippets and daily logs, all cross-linked, drawn as three dark words flying out of a white-hot core on streaks of light, small near the core and large as they reach the edge, the light spraying one way in a fan of green rays, torn white shards breaking off round the core, and the name on a dark slab tilted into the burst. Work in progress. Links to the repository.',
   study: 'Independent coursework through MIT OpenCourseWare, 2024 to 2026: index cards numbered 6.0001, 6.006, 6.033, 6.036 and 6.867 pinned on the wall of a dim teal classroom seen from a low seat, cream where the light of a tall side window falls and teal in the shade, over the board where the coursework is chalked, the chalk bright where the light crosses it, the nearest desk dark in the foreground. Core stack: TypeScript, Python, React, Next.js, Node.js, FastAPI. Certificates: 4 Google, 3 Anthropic, 1 Udemy. Portuguese native, English advanced. Links to the resume.',
@@ -137,7 +139,7 @@ ${OWN_WORDS.ai}
 
 **Security.** Freelance cybersecurity analyst at Ordfall: I analyze vulnerabilities and review code, dependencies and configurations.
 
-**Olwtelet Productions.** My studio for games, software and websites. Live: [Filmes HD Online Grátis](${L.filmes}), a film curation site; screenings happen live on Discord, and the site hosts no films. In development: Veil, a chess-like strategy game that runs in the browser, and Diseens, an academic passport platform.
+**[Olwtelet Productions](${L.productions}).** My studio for games, software and websites. Live: [Filmes HD Online Grátis](${L.filmes}), a film curation site; screenings happen live on Discord, and the site hosts no films. In development: [Veil](${L.veil}), a chess-like strategy game that runs in the browser, and Diseens, an academic passport platform.
 
 **Open source.** [Obsidian Second Brain](${L.brain}): a public study vault of CS fundamentals, code snippets and daily logs, all cross-linked. Work in progress.
 
