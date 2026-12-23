@@ -1,17 +1,18 @@
 // c3. Olwtelet Productions: the studio's card. A lemon credit card printed in four inks and a halftone: the studio's name set
-// wide at the cards' angle, its first line knocked out of a black slab over a pink plate off register; the words COMING SOON
-// as a game level for Veil, in clean black; behind SOON a cut-in of light teal printed with a coarse dark teal dot screen;
-// the tower just landed on the last letter with a train of flat afterimages stepping back up its run from blue to green, the
+// wide at the cards' angle, its first line knocked out of a black slab over a pink plate off register; the words NOW PLAYING
+// as a game level for Veil, which is out, in clean black: NOW the big line, PLAYING stepping down and right of it; behind
+// PLAYING a cut-in of light teal printed with a coarse dark teal dot screen; the tower just landed on the last letter, down from
+// NOW and over one high last leap, with a train of flat afterimages stepping back up its run from blue to green, the
 // newest overlapping like contour bands and the oldest flat shapes that fade into the lemon; the letter lit pink with a flat
 // burst of spikes (a cyan plate off register under them) when it lands; a teal band falling across the foot of the card that
 // knocks out the letters it crosses and carries the lead. A looping tile, so everything is flat: the screen is dotted strokes
 // cut to its wedge at build time, no pattern, no clip, no translucency, and few dots (the whole tile repaints with the loop,
 // and every dot costs idle CPU). Where the run goes comes from kit/route.mjs.
-import { C, rng, clipHalf, partsOfClip, lineSpans, line, framed, dist } from '../kit/draw.mjs';
+import { C, rng, clipHalf, partsOfClip, lineSpans, line, framed } from '../kit/draw.mjs';
 import { capOf } from '../kit/type.mjs';
 import { ringsOf, noteCut } from '../kit/letters.mjs';
 import { towerFlat, slab, blade, beam, top, side, foot } from '../kit/scene.mjs';
-import { TIERS, HOPS, GHOSTS, REST, standing } from '../kit/route.mjs';
+import { TIERS, HOPS, REST, standing } from '../kit/route.mjs';
 import { plate, dots } from '../kit/print.mjs';
 import { inside, hull } from '../kit/light.mjs';
 
@@ -19,41 +20,32 @@ const TURN = -12; // the cards' angle for the studio's name
 const LIT = 0.6; // how much of the last letter the landing lights (the first 0.4 across is already black)
 const BAND_AT = [400, 790], BAND_H = 168; // a point on the band's top edge (c3 units) and its height down the page
 const BAND = C.teal; // the band's ink
-// the cut-in behind SOON: a wedge of light teal printed with a dark teal dot screen, between the band's top edge and a
-// shallower edge above it. CUT: where its top edge starts (just under COMING's feet) and its drop across the card; LEFT: where
-// its left side meets the band, the side leaning with the letters, a little left of SOON's S (so lemon shows between the band
-// and COMING's first letters). DOTS: the screen's dot diameters on desktop (the phone's are 1.5 times these), small near the
+// the cut-in behind PLAYING: a wedge of light teal printed with a dark teal dot screen, between the band's top edge and a
+// shallower edge above it. CUT: where its top edge starts and its drop across the card: well under NOW's feet, and a clear
+// cut through PLAYING's upper part (some 30u under the top of P, 80u under the top of G), never along a letter's top; LEFT: where
+// its left side meets the band, the side leaning with the letters, a little left of PLAYING's P (so lemon shows between the
+// band and NOW's first letters). DOTS: the screen's dot diameters on desktop (the phone's are 1.5 times these), small near the
 // band and growing up the wedge; NN the pitch between nearest dots (16u desktop, 24u phone). The screen is coarse on purpose:
 // this tile loops, the whole tile repaints with it, and an 8u screen here (about 2,900 dots) cost two points of idle CPU
-const CUT = [250, 646, 0.11], LEFT = 330;
+const CUT = [250, 704, 0.07], LEFT = 330;
 const DOTS = [4.4, 6.8, 9.2, 11.6, 14], NN = 16;
 
-// the afterimage train, oldest first: where each copy stands along the run (a share of its length: the newest three half a
-// copy apart, so each covers half the one behind it, as contour bands do), and its inks [line, shadow, light], stepping
-// green, teal, cyan, azure, blue toward the tower. A copy loses detail with age. The newest is two-tone: the tower's
-// silhouette in the light tone, its two shaded planes (side and foot) in the shadow tone, a thin line round it in the
-// darkest. The next two are one flat tone with a line round the outside only (shadow null). The two oldest are one flat tone
-// with no line (line and shadow null), so the ramp fades into the lemon instead of ending in drawn edges
+// the afterimage train, oldest first: where each copy stands, as a hop of the run and a time along it, and its inks [line,
+// shadow, light], stepping green, teal, cyan, azure, blue toward the tower. The oldest stands at the top of the drop over W,
+// the next in the pit past W's edge (where the tower's mid-fall drawing passes), and the newest three down the steep fall of
+// the last leap, each some 50u under the one before and 20u right of it, so each shows the top of the one behind it as
+// contour bands do, all three leaning one way, and the newest just clear of the head of the tower at rest. A copy loses
+// detail with age. The newest is two-tone: the tower's silhouette in the light tone, its two shaded planes (side and foot) in the
+// shadow tone, a thin line round it in the darkest. The next two are one flat tone with a line round the outside only
+// (shadow null). The two oldest are one flat tone with no line (line and shadow null), so the ramp fades into the lemon
+// instead of ending in drawn edges
 const TRAIN = [
-  [0, null, null, C.aTealL],
-  [0.33, null, null, C.aTeal],
-  [0.62, C.teal, null, C.prog],
-  [0.81, C.azure, null, C.aBlueL],
-  [1, C.aBlue, C.aBlue, C.cyan],
+  [2, 0.25, null, null, C.aTealL],
+  [2, 0.82, null, null, C.aTeal],
+  [3, 0.68, C.teal, null, C.prog],
+  [3, 0.78, C.azure, null, C.aBlueL],
+  [3, 0.86, C.aBlue, C.aBlue, C.cyan],
 ];
-
-// points along a hop from t0 to t1
-const along = (h, t0, t1, n = 12) => Array.from({ length: n + 1 }, (_, k) => h.at(t0 + ((t1 - t0) * k) / n));
-// the point at arc length s along a polyline
-const atLen = (pts, s) => {
-  for (let i = 1; i < pts.length; i++) {
-    const d = dist(pts[i - 1], pts[i]);
-    if (s <= d) { const k = d ? s / d : 0; return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k]; }
-    s -= d;
-  }
-  return pts[pts.length - 1];
-};
-const lengthOf = (pts) => pts.slice(1).reduce((s, p, i) => s + dist(pts[i], p), 0);
 
 export function draw(page, ctx) {
   const { Y, COPY, faces, ANG } = ctx;
@@ -86,16 +78,16 @@ export function draw(page, ctx) {
   page.polys([bar], `fill="${C.black}"`, { from: y0 });
   page.text(faces.wide, n1, l1[0], l1[1], { size, rot: TURN, fill: C.lemon, from: y0 });
   page.text(faces.wide, n2, l2[0], l2[1], { size, rot: TURN, fill: C.black, from: y0 });
-  // a teal band falling right at the beam's angle across the foot of the card: in from under the strip below COMING's first
-  // letters, through the feet of SOON's S and first O (which it knocks out in lemon), and off the bottom edge before the second
-  // O. Its pink plate shows as a sliver along its top edge. The lead rides it, lemon, left of the S.
+  // a teal band falling right at the beam's angle across the foot of the card: in from under the strip below NOW's first
+  // letter, through the feet of PLAYING's P, L and A (which it knocks out in lemon), and off the bottom edge under the I. Its
+  // pink plate shows as a sliver along its top edge. The lead rides it, lemon, left of the P.
   const ft = ANG.beam, top0 = BAND_AT[1] - BAND_AT[0] * ft, edge = (x, d = 0) => [x, top0 + x * ft + d];
   const out = (d) => (984 - top0 - d) / ft; // where an edge d under the top one leaves the tile's foot
   const band = [edge(-14), [out(0), 984], [out(BAND_H), 984], edge(-14, BAND_H)].map(at);
-  // the cut-in behind SOON: the light teal wedge, its foot tucked under the band, then its dark teal screen in rows along the
+  // the cut-in behind PLAYING: the light teal wedge, its foot tucked under the band, then its dark teal screen in rows along the
   // band (rows half a step apart up the wedge, a dot every step along a row, every other row shifted half a step: a 45-degree
   // screen to the rows). The dots grow up the wedge, away from the band; every dot is whole inside the wedge. Each row is one
-  // dotted stroke (SOON is printed over it, its counters open), each size one path per composition.
+  // dotted stroke (PLAYING is printed over it, its counters open), each size one path per composition.
   const th = Math.atan(ft), ux = Math.cos(th), uy = Math.sin(th);
   const topAt = (x) => CUT[1] + (x - CUT[0]) * CUT[2], lx = (y) => LEFT + (edge(LEFT)[1] - y) * 0.164;
   const wedge = [[lx(topAt(LEFT)), topAt(lx(topAt(LEFT)))], [1214, topAt(1214)], [1214, 984], edge(out(0) + 12, 6), edge(LEFT, 6), edge(LEFT)];
@@ -121,11 +113,12 @@ export function draw(page, ctx) {
     // every line starts at x, straight down the band from the last (so none slips under the strip)
     lines.forEach((l, i) => { const o = edge(x, (v0 + i * lh) / cs); page.text(faces.label, l, o[0], y0 + o[1], { size: sz, rot: fall, fill: C.lemon, cls }); });
   };
+  // (kit/route.mjs keeps PLAYING right of LEAD_CLEAR for these two: a wider lead must move LEAD_CLEAR with it)
   rideLead(30, 280, 100, 'd');
   rideLead(41, 280, 100, 'm');
 
-  // the stage: COMING SOON in the condensed cut, black and clean (display type never carries a plate or a copy of itself), its
-  // counters open (they show what lies under them); SOON's feet are knocked out by the band
+  // the stage: NOW PLAYING in the condensed cut, black and clean (display type never carries a plate or a copy of itself), its
+  // counters open (they show what lies under them); PLAYING's first feet are knocked out by the band
   const last = [];
   const A = edge(0), B = edge(100), inBand = (r) => partsOfClip(clipHalf(r, A, B), A, B).filter((q) => q.length > 2);
   TIERS.forEach((t, ti) => {
@@ -152,18 +145,17 @@ export function draw(page, ctx) {
   page.polys(right.map(map), `fill="${C.pink}"`, { cls: 'lnd' });
   page.polys([map(g.o)], line(C.black, 6));
 
-  // the afterimage train: five flat copies of the tower standing along the run, from the second ghost (the top of the third
-  // hop) over the G and down the drop, oldest first so every newer copy covers the one behind it. The two oldest stand apart
-  // on the level, the newest three bunch up half a copy apart down the drop, so each shows only a band of the one behind it.
-  // Each copy leans along its line of motion (none on the level, most at 45 degrees) and stretches as it falls, so no two
-  // copies' edges run parallel and the train never reads as one solid pushed out. A lined copy is a wide line in its darkest
-  // tone under its planes (its outline), then its silhouette in the light tone and its side and foot in the shadow tone; an
-  // old copy is its whole silhouette in one tone. The beam is its hull (the comb is too fine for a copy). In front of the
-  // letters, behind the tower.
-  const run = [GHOSTS[1], ...along(HOPS[2], 0.55, 1), ...along(HOPS[3], 0, 0.8).slice(1)];
-  const L = lengthOf(run), lit = [slab, blade, hull(beam), top], shade = [side, foot];
-  TRAIN.forEach(([k, ink, dark, light]) => {
-    const f = atLen(run, L * k), n = atLen(run, Math.min(L, L * k + 6)), p0 = atLen(run, Math.max(0, L * k - 6));
+  // the afterimage train: five flat copies of the tower standing along the run, two down the drop (the third hop) and three
+  // down the fall of the last leap, oldest first so every newer copy covers the one behind it. The newest three step down
+  // into the tower, each showing only a band of the one behind it.
+  // Each copy leans along its line of motion (none on the level, most at 45 degrees), and the newer it is the more it
+  // stretches, so no two copies' edges run parallel and the train never reads as one solid pushed out. A lined copy is a wide
+  // line in its darkest tone under its planes (its outline), then its silhouette in the light tone and its side and foot in
+  // the shadow tone; an old copy is its whole silhouette in one tone. The beam is its hull (the comb is too fine for a copy).
+  // In front of the letters, behind the tower.
+  const lit = [slab, blade, hull(beam), top], shade = [side, foot];
+  TRAIN.forEach(([hi, t, ink, dark, light], i) => {
+    const h = HOPS[hi], f = h.at(t), n = h.at(t + 0.01), p0 = h.at(t - 0.01), k = i / (TRAIN.length - 1);
     const v = [n[0] - p0[0], n[1] - p0[1]], lean = (-0.6 * v[0] * v[1]) / (v[0] * v[0] + v[1] * v[1]);
     const cs = Math.cos(lean), sn = Math.sin(lean), sx = 1 - 0.12 * k * k, sy = 1 + 0.18 * k * k, st = standing(f);
     const Q = (p) => { const q = st(p), x = (q[0] - f[0]) * sx, y = (q[1] - f[1]) * sy; return at([f[0] + x * cs - y * sn, f[1] + x * sn + y * cs]); };
@@ -187,9 +179,10 @@ export function draw(page, ctx) {
   plate(page, spikes, C.cyan, -7, 6, { cls: 'lnd' });
   page.polys(spikes, `fill="${C.pink}"`, { cls: 'lnd' });
 
-  // the note: a black tag above the last drop and right of it, where the hop passes on its left
-  tag(COPY.noteGame, 1024, y0 + 274, 34, 'd');
-  tag(COPY.noteGame, 998, y0 + 280, 41, 'm');
+  // the note: a black tag high on the right, its right corner on PLAYING's right edge, over the top of the last leap's
+  // afterimages, the leap's apex passing under its left corner
+  tag(COPY.noteGame, 1041, y0 + 236, 34, 'd');
+  tag(COPY.noteGame, 1015, y0 + 236, 41, 'm');
 
   // the tower at REST, the one thing that moves: printed flat, a pink plate off register under it
   const Q = (p) => at(standing(REST)(p));

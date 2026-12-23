@@ -25,7 +25,7 @@ export const BUDGET = {
   'b4-break-in': 11700,
   'c1-hold': 29100,
   'c2-security': 35900,
-  'c3-productions': 26600,
+  'c3-productions': 25000,
   'c4-diseens': 23400,
   'c5-brain': 18500,
   'c5-study': 22000,
